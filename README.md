@@ -79,7 +79,8 @@ my-app/
 │   │   │   ├── service.rs
 │   │   │   └── model.rs
 │   │   └── auth/
-│   └── middleware/
+│   ├── middleware/
+│   │   └── authorization.rs
 └── migrations/
 ```
 
@@ -107,19 +108,16 @@ async fn main() -> Result<()> {
 
 ```rust
 use reforge::prelude::*;
-mod config; mod features; mod middleware;
+
+mod routes;
 
 #[tokio::main]
 async fn main() -> Result<()> {
     Reforge::new()
         .with_config()
         .with_tracing()
-        .with_db()
-        .with_middleware(middleware::cors())
-        .with_features(|f| {
-            f.mount(features::health::router())
-             .mount(features::users::router())
-        })
+        .with_healthcheck("/health")  // Built-in health endpoints
+        .with_routes(routes::all)
         .run()
         .await
 }
