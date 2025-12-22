@@ -1,0 +1,18 @@
+[package]
+name = "reforge-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CLI for the Reforge web framework"
+
+[[bin]]
+name = "reforge"
+path = "src/main.rs"
+
+[dependencies]
+tokio.workspace = true
+clap.workspace = true
+notify-debouncer-mini.workspace = true
+anyhow.workspace = true
+toml.workspace = true
+serde.workspace = true
